@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(54, 54, 54);
+            padding: 10px;
+            gap: 5px;
+        }
+        .header {
+            display: flex;
+            /* gap: 5px; */
+        }
+
+        .one {
+            background-color: pink;
+            display: flex;
+            width: 400px;
+            height:200px;
+            /* margin:5px; */
+        }
+        .two {
+            background-color: orange;
+            width: 400px;
+            height: 100px;
+            /* gap: 5px; */
+            /* margin:5px; */
+           
+        }
+
+        .button {
+            display: flex;
+           
+        }
+
+        .three {
+            background-color: blueviolet;
+            width: 200px;
+            height: 100px;
+            /* margin:5px; */
+        }
+
+        .four {
+            background-color: gray;
+            width: 200px;
+            height: 100px;
+            /* margin:5px; */
+        }
+
+        .orenge {
+            /* gap: 5px; */
+        }
+
+        .footer {
+            display: flex;
+            /* gap: 5px; */
+            /* margin:5px; */
+        }
+
+        .five {
+            background-color: gray;
+            width: 200px;
+            height: 100px;
+            /* margin:5px; */
+        }
+
+        .six {
+            background-color: greenyellow;
+            width: 200px;
+            height: 100px;
+             /* margin:5px; */
+        }
+
+        .seven {
+            background-color: skyblue;
+            width: 400px;
+            height: 100px;
+            /* margin:5px; */
+        }
+          @media (max-width: 600px) {
+            .header,
+            .footer,
+            .button {
+                flex-direction:column;
+            }
+
+            .one,
+            .two,
+            .three,
+            .four,
+            .five,
+            .six,
+            .seven {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <header>
+            <div class="header">
+                <div>
+                    <div class="one">1</div>
+                </div>
+                <div class="orenge">
+                    <div class="two">2</div>
+                    <div class="button">
+                        <div class="three">3</div>
+                        <div class="four">4</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <footer>
+            <div class="footer">
+                <div class="five">
+                    <div>5</div>
+                </div>
+                <div class="six">
+                    <div>6</div>
+                </div>
+                <div class="seven">
+                    <div>7</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

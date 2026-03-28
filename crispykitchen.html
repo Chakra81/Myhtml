@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .crispy {
+            display: flex;
+            background-color: rgb(250, 246, 246);
+            justify-content: space-around;
+            padding: 20px;
+            /* margin-top:10px;     */
+        }
+
+        h2 {
+            color: black;
+            margin-top: 15px;
+
+        }
+
+        .home {
+            display: flex;
+            justify-content: space-around;
+            gap: 50px;
+            margin-right: 150px;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: red;
+            color: white;
+            cursor: pointer;
+            width: 140px;
+            height: 60px;
+            border: red;
+            border-radius: 5px;
+
+        }
+
+        h2:hover {
+            color: red;
+        }
+
+        h3:hover {
+            color: red;
+        }
+
+        .photo {
+            display: flex;
+            text-align: center;
+        }
+
+        iframe {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            z-index: -1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* FULL VIDEO */
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+        }
+
+        /* DARK OVERLAY */
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* CONTENT OVER VIDEO */
+        .overs {
+            position: relative;
+            z-index: 2;
+            height: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px;
+            color: white;
+        }
+
+        /* LEFT TEXT */
+        .content-left {
+            width: 45%;
+        }
+
+        .content-left h1 {
+            font-size: 56px;
+            margin-top: 500px;
+        }
+
+        .content-left p {
+            font-size: 20px;
+            margin: 20px 0;
+        }
+
+        .content-left button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            background: #e63946;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* RIGHT IMAGE */
+        .content-right {
+            width: 50%;
+            text-align: right;
+            margin: auto;
+            margin-right: 10px;
+
+
+        }
+
+        .content-right img {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+
+        }
+
+        .special {
+            text-align: center;
+            margin-top: 150px;
+            font-size: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu-section {
+            padding: 60px 80px;
+            text-align: center;
+
+        }
+
+        .title {
+            font-size: 48px;
+            margin-bottom: 50px;
+        }
+
+        /* Cards container */
+        .menu-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        /* Card */
+        .menu-card {
+            width: 350px;
+        }
+
+        /* Image */
+        .image-box {
+            position: relative;
+        }
+
+        .image-box img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* Tag */
+        .tags {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: orange;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        /* Info */
+        .info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0 10px;
+        }
+
+        .info h2 {
+            font-size: 26px;
+        }
+
+        .price {
+            background: white;
+            color: orange;
+            border-radius: 50%;
+            padding: 16px 18px;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Rating */
+        .rating {
+            font-size: 18px;
+        }
+
+        .rating span {
+            margin-left: 10px;
+            color: gray;
+        }
+        
+
+        div.sticky {
+            position: sticky;
+            top: 0;
+            padding: 5px;
+            background-color: #cae8ca;
+        }
+
+        /* * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        } */
+
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            margin:200px;
+        }
+
+        .container h1 {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 40px;
+            margin-top: 100px;
+        }
+
+        /* IMAGE ZOOM EFFECT */
+        .img-box {
+            overflow: hidden;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .img-box:hover img {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        /* TOP SECTION */
+        .top-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .top-card {
+            position: relative;
+            height: 280px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            /* background: linear-gradient(to top, rgba(203, 195, 195, 0.8), transparent); */
+            color: white;
+        }
+
+        .featured {
+            background: red;
+            padding: 5px 12px;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .overlay h2 {
+            margin-top: 12px;
+            font-size: 24px;
+            color: white;
+        }
+
+        /* BOTTOM SECTION */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card .img-box {
+            height: 220px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            color: white;
+            font-size: 14px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .promo {
+            background: #00c6d7;
+        }
+
+        .news {
+            background: black;
+        }
+
+        .meet {
+            background: #00c6d7;
+        }
+
+        .date {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .content h3 {
+            margin-top: 15px;
+            font-size: 22px;
+        }
+        .footer {
+            background: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4") center/cover no-repeat;
+            min-height: 450px;
+            color: white;
+        }
+
+        .overlayer {
+            background: rgba(0, 0, 0, 0.75);
+            height: 100%;
+            padding: 60px 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+
+        .footer-box h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .footer-box h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .footer-box p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #ddd;
+        }
+
+        /* Button */
+        .btn {
+            margin-top: 25px;
+            padding: 12px 28px;
+            border: none;
+            background: #2c2c2c;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #444;
+        }
+
+        /* Social Icons */
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons i {
+            font-size: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .social-icons i:hover {
+            color: #00c6d7;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 15px;
+            color: #bbb;
+        }
+        .bgimg{
+            background-image: url("./backgroundimg.jpeg");
+            height: 600px;
+            width: 1520px;
+            background-size: cover;
+            background-attachment:fixed;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="crispy">
+        <div>
+            <h2>Crispy Kitchen</h2>
+        </div>
+        <div>
+            <nav class="home">
+                <h3>Home</h3>
+                <h3>Story</h3>
+                <h3>Menu</h3>
+                <h3>Our updates</h3>
+                <h3>contact</h3>
+            </nav>
+        </div>
+        <div>
+            <button>
+                <h2 style="color:white">Reservation</h2>
+            </button>
+        </div>
+    </header>
+    <section class="hero">
+        <!-- Background Video -->
+        <video autoplay muted loop class="bg-video">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+
+        <!-- Overlay Content -->
+        <div class="overs">
+            <!-- LEFT TEXT -->
+            <div class="content-left">
+                <h1>Delicious Steaks</h1>
+                <p>
+                    4.4/5 ⭐⭐⭐⭐⭐ <br>
+                    From 1,206+ Customer Reviews
+                </p>
+                <button>Order Now</button>
+            </div>
+            <!-- RIGHT IMAGE -->
+            <div class="content-right">
+                <h2> Manhattan, New York</h2>
+                <img src="crispy.jpg" alt="Food Image">
+                <h1>Fine Dining Restaurant.</h1>
+                </style>
+                </head>
+
+                <body>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <h1 class="title">Special Menus</h1>
+        <div class="menu-container">
+            <!-- CARD 1 -->
+            <div class="menu-card">
+                <div class="image-box">
+                    <img src="morning" alt="Breakfast">
+                    <span class="tag">Breakfast</span>
+                </div>
+
+                <div class="info">
+                    <h2>Morning Fresh</h2>
+                    <span class="price">$12.50</span>
+                </div>
+
+                <div class="rating">
+                    <strong>4.3/5</strong>
+                    ⭐⭐⭐⭐☆
+                    <span>102 Reviews</span>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="menu-card">
+                <div class="image-box">
+                    <img src="tooplate" alt="Soup">
+                    <span class="tag">Lunch</span>
+                </div>
+
+                <div class="info">
+                    <h2>Tooplate Soup</h2>
+                    <span class="price">$24.50</span>
+                </div>
+
+                <div class="rating">
+                    <strong>3/5</strong>
+                    ⭐⭐⭐☆☆
+                    <span>50 Reviews</span>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="menu-card">
+                <div class="image-box">
+                    <img src="premium" alt="Steak">
+                    <span class="tag">Dinner</span>
+                </div>
+
+                <div class="info">
+                    <h2>Premium Steak</h2>
+                    <span class="price">$45</span>
+                </div>
+
+                <div class="rating">
+                    <strong>3/5</strong>
+                    ⭐⭐⭐☆☆
+                    <span>86 Reviews</span>
+                </div>
+            </div>
+
+        </div><br><br>
+        <div class="menu-container">
+
+            <!-- CARD 1 -->
+            <div class="menu-card">
+                <div class="image-box">
+                    <img src="seafood" alt="Breakfast">
+                    <span class="tags">Breakfast</span>
+                </div>
+
+                <div class="info">
+                    <h2>Seafood Set</h2>
+                    <span class="price">$86</span>
+                </div>
+
+                <div class="rating">
+                    <strong>3/5</strong>
+                    ⭐⭐⭐⭐☆
+                    <span>44 Reviews</span>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="menu-card">
+                <div class="image-box">
+                    <img src="Burger" alt="Soup">
+                    <span class="tags">Lunch</span>
+                </div>
+                <div class="info">
+                    <h2>Burger Set</h2>
+                    <span class="price">$20.50</span>
+                </div>
+
+                <div class="rating">
+                    <strong>4.3/5</strong>
+                    ⭐⭐⭐☆☆
+                    <span>102 Reviews</span>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="menu-card">
+                <div class="image-box">
+                    <img src="healthy.jpg" alt="Steak">
+                    <span class="tags">Dinner</span>
+                </div>
+                <div class="info">
+                    <h2>Healthy Soup</h2>
+                    <span class="price">$34.20</span>
+                </div>
+
+                <div class="rating">
+                    <strong>3/5</strong>
+                    ⭐⭐⭐☆☆
+                    <span>64 Reviews</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="bgimg">
+        <!-- <div class="sticky"><img src="C:\Users\CHAKRAVENI\OneDrive\Desktop\Myhtml\backgroundimg.jpeg" width="1500px;"> -->
+        </div>
+    </div>
+    <div class="container">
+        <h1> News & Events</h1>
+       
+        <div class="top-section">
+
+            <div class="top-card">
+                <div class="img-box">
+                    <img src="girl">
+                </div>
+                <div class="overlay">
+                    <span class="featured">Featured</span>
+                    <h2>Healthy Lifestyle and happy living tips</h2>
+                </div>
+            </div>
+
+            <div class="top-card">
+                <div class="img-box">
+                    <img src="drink">
+                </div>
+                <div class="overlay">
+                    <span class="featured">Featured</span>
+                    <h2>How to make a healthy meal</h2>
+                </div>
+            </div>
+
+        </div>
+
+       
+        <div class="bottom-section">
+
+            <div class="card">
+                <div class="img-box">
+                    <img src="coconut">
+                </div>
+                <div class="content">
+                    <span class="tag promo">Promotions</span>
+                    <span class="date">8 April 2022</span>
+                    <h3>Is Coconut good for you?</h3>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                    <img src="Noondle">
+                </div>
+                <div class="content">
+                    <span class="tag news">News</span>
+                    <h3>Salmon Steak Noodle</h3>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-box">
+                    <img src="salad">
+                </div>
+                <div class="content">
+                    <span class="tag meet">Meeting</span>
+                    <span class="date">30 April 2022</span>
+                    <h3>Making a healthy salad</h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="overlayer">
+
+            <div class="footer-container">
+
+                <div class="footer-box">
+                    <h1 class="brand">Crispy Kitchen</h1>
+
+                    <h3>Location</h3>
+                    <p>
+                        121 Einstein Loop N, Bronx, NY 10475, United States
+                    </p>
+
+                    <button class="btn">Directions</button>
+                </div>
+
+                
+                <div class="footer-box">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday</p>
+                    <p>10:00 AM - 08:00 PM</p>
+                    <p>Tel: 010-02-0340</p>
+                </div>
+
+                
+                <div class="footer-box">
+                    <h3>Social</h3>
+
+                    <div class="social-icons">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-youtube"></i>
+                    </div>
+
+                    <p class="copyright">
+                        Copyright © 2022 Crispy Kitchen Co., Ltd.<br>
+                        Design: Tooplate
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+</body>
+
+</html>

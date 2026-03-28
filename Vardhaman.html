@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .part1 {
+        background-color: rgb(6, 5, 72);
+        height: 40px;
+    }
+
+    .nav-menu {
+        list-style: none;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin: 0;
+        padding: 10px;
+        gap: 25px;
+        margin-right: 30px;
+    }
+
+    .nav-menu li a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .nav-menu li a:hover {
+        color: rgb(95, 95, 212);
+    }
+
+    .login a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .login i {
+        font-size: 14px;
+    }
+
+    .part2 {
+        display: flex;
+        background-color: rgba(234, 233, 233, 0.816);
+        padding: 10px;
+        height: 120px;
+    }
+
+    .vardamana {
+        margin-left: 50px;
+        display: flex;
+    }
+
+    .menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        background: rgb(6, 5, 72);
+    }
+
+    .menu::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+    .menu li {
+        float: left;
+    }
+
+    .menu a {
+        display: inline-block;
+        padding: 10px 5px;
+        color: white;
+        text-decoration: none;
+        margin-left: 50px;
+    }
+
+    .menu a:hover {
+        background: white;
+        color: orangered;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 90px;
+        background: #fff;
+        min-width: 220px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, .2);
+        z-index: 9999;
+    }
+
+    .dropdown-content a {
+        color: black;
+        display: block;
+        margin: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .drop {
+        display: flex;
+    }
+
+    .news {
+        display: flex;
+        background-color: rgb(245, 243, 243);
+    }
+
+    .marquee {
+        height: 100px;
+    }
+
+    .marquee h4 {
+        color: rgb(30, 30, 92);
+        height: 1px;
+    }
+
+    .marquee h4:hover {
+        color: orangered;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+    }
+
+    .why-vardhaman {
+        padding: 50px 80px;
+    }
+
+    .why-vardhaman h2 {
+        text-align: center;
+        font-size: 30px;
+        margin-bottom: 40px;
+    }
+
+    .features {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .column {
+        flex: 1;
+    }
+
+    .item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .icon {
+        width: 50px;
+        height: 50px;
+        background: #071b4a;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .icon:hover {
+        background-color: black;
+        color: orangered;
+    }
+
+    .content h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .content p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 8px 0;
+    }
+
+    .content a {
+        color: #ff6a00;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .content a:hover {
+        text-decoration: underline;
+    }
+
+    .iso {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    -->.ranking {
+        padding: 10px 10px;
+        background: #f3f3f3;
+    }
+
+    .ranking h2 {
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .logo-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo-box {
+        text-align: center;
+        flex: 1;
+    }
+
+    .logo-box img {
+        max-width: 90px;
+        height: auto;
+        margin-bottom: 10px;
+    }
+
+    .logo-box p {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .announcement {
+        display: flex;
+        margin-left: 50px;
+        width: 900px;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        aspect-ratio: 16 / 9;
+        margin: auto;
+    }
+
+    .video-wrapper iframe {
+        width: 100%;
+        height: 100%;
+    }
+
+    .video-caption {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .curds {
+        background-color: rgb(245, 243, 243);
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .curd1 {
+        display: flex;
+        background-color: white;
+        width: 400px;
+        margin-left: 40px;
+        margin-bottom: 25px;
+    }
+
+    .curd2 {
+        display: flex;
+        background-color: white;
+        width: 400px;
+        margin-left: 40px;
+        margin-bottom: 25px;
+    }
+
+    .curd3 {
+        display: flex;
+        background-color: white;
+        width: 400px;
+        margin-left: 40px;
+        margin-bottom: 25px;
+    }
+
+    .button {
+        background-color: orangered;
+        color: white;
+        font-size: 15px;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        margin-left: 150px;
+    }
+
+    footer {
+        display: flex;
+        background-color: rgb(12, 12, 36);
+        color: white;
+    }
+
+    .address {
+        margin-left: 60px;
+    }
+
+    .address:hover {
+        cursor: pointer;
+    }
+
+    .address h4:hover {
+        color: rgb(255, 136, 0);
+    }
+
+    .curriculum {
+        margin-left: 60px;
+    }
+
+    .curriculum:hover {
+        cursor: pointer;
+    }
+
+    .curriculum h4:hover {
+        color: rgb(255, 136, 0);
+    }
+
+    .mandatory {
+        margin-left: 60px;
+    }
+
+    .mandatory h4:hover {
+        color: rgb(255, 136, 0);
+    }
+
+    .mandatory:hover {
+        cursor: pointer;
+    }
+
+    .connect {
+        width: 200px;
+        color: #ff6a00;
+        margin-left: 200px;
+
+    }
+
+    .connect i {
+        color: white;
+        width: 100px;
+        display: flex;
+    }
+
+    .menu {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .menu li {
+        position: relative;
+    }
+
+    .dropbtn {
+        padding: 10px 15px;
+        text-decoration: none;
+        color: black;
+        display: block;
+    }
+
+    .divider {
+        /* width: 1px; */
+        height: 5px;
+        /* background-color: #000; */
+        margin: 1px;
+    }
+
+    /* Dropdown */
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #fff;
+        min-width: 80px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .dropdown-content a {
+        display: block;
+        padding: 10px;
+        text-decoration: none;
+        color: black;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+</style>
+
+<body>
+    <header class="part1">
+        <div>
+            <ul class="nav-menu">
+                <li><a href="#">VISION, MISSION & CORE VALUES</a></li>
+                <li><a href="#">CAMPUS TOUR</a></li>
+                <li><a href="#">IQAC</a></li>
+                <li><a href="#">NAAC</a></li>
+                <li><a href="#">NIRF</a></li>
+                <li><a href="#">NBA</a></li>
+                <li><a href="#">UGC</a></li>
+                <li class="login">
+                    <a href="#"><i class="fa-solid fa-user"></i> LOGIN</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <section>
+        <header class="part2">
+            <div class="vardamana">
+                <img src="vardhamanlogo.png" width="100px;" height="100px" margin="10px;">
+                <div>
+                    <h2><b>VARDHAMAN COLLEGE OF ENGINEERING</b></h2>
+                    <p><b>An Autonomous Institution, Affiliated to JNTUH & Approved by AICTE<br>
+                            Accredited by NAAC with A++ Grade</b></p>
+                </div>
+                <h3 style="margin-left:300px; margin-top: 40px;">EAMCET/ECET/ICET CODE: VMEG | College Code : 88</h3>
+            </div>
+        </header>
+    </section>
+    <section class="drop">
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">About</a>
+
+                <div class="dropdown-content">
+                    <a href="#">About Vardhaman</a>
+                    <a href="#">Management</a>
+                    <a href="#">Governing Body</a>
+                    <a href="#">Principal Desk</a>
+                    <a href="#">Deans</a>
+                </div>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">ADMISSIONS</a>
+                <div class="dropdown-content">
+                    <a href="#">Programmes</a>
+                    <a href="#">Admission procedure</a>
+                    <a href="#">Fee Structure</a>
+                </div>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">ACADEMICS</a>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">RESEARCH</a>
+                <div class="dropdown-content">
+                    <a href="#">Objectives</a>
+                    <a href="#">Policies</a>
+                    <a href="#">Funded Projects</a>
+                    <a href="#">Contributions</a>
+                    <a href="#">Facilities</a>
+                    <a href="#">Collaborations</a>
+                    <a href="#">Promotions</a>
+                    <a href="#">Committee</a>
+                </div>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">About</a>
+                <div class="dropdown-content">
+                    <a href="#">About Vardhaman</a>
+                    <a href="#">Management</a>
+                    <a href="#">Governing Body</a>
+                    <a href="#">Principal Desk</a>
+                    <a href="#">Deans</a>
+                </div>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">IPR&CONSULTANCY</a>
+                <div class="dropdown-content">
+                    <a href="#">IPR Cell</a>
+                    <a href="#">Computer Science & Engineering</a>
+                    <a href="#">Information Technology</a>
+                    <a href="#">Electronics & Communication Engineering</a>
+                    <a href="#">Electrical & Electronics Engineering</a>
+                    <a href="#">Mechanical Engineering</a>
+                    <a href="#">Civil Engineering</a>
+                </div>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">TRAINING AND PLACEMENTS</a>
+                <div class="dropdown-content">
+                    <a href="#">IPR Cell</a>
+                    <a href="#">Training and Placement Cell</a>
+                    <a href="#">Career Development Cell</a>
+                    <a href="#">Placement Statistics</a>
+
+                </div>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">INCUBATION</a>
+                <div class="dropdown-content">
+                    <a href="#">Centre of Innovation & Entrepreneurship</a>
+                    <a href="#">National Innovation and statup policy NISP</a>
+                    <a href="#">Campus initiatives</a>
+                    <a href="#">Startup of CIE</a>
+                    <a href="#">CIE-core Team</a>
+                    <a href="#">Advisory board</a>
+                    <a href="#">Achivements of CIE</a>
+                    <a href="#">Entreprenuership Events</a>
+                    <a href="#">Reach CIE</a>
+                    <a href="#">Resoure</a>
+                    <a href="#">Gallery</a>
+
+                </div>
+            </li>
+        </ul>
+        <li class="divider"></li>
+        <ul class="menu">
+            <li class="dropdown">
+                <a href="#" class="dropbtn">TRAINING AND PLACEMENTS</a>
+                <div class="dropdown-content">
+                    <a href="#">Facilities</a>
+                    <a href="#">Student welfare Cell</a>
+                    <a href="#">EPICS</a>
+                    <a href="#">Events and festivals</a>
+                    <a href="#">Campus Radio</a>
+                    <a href="#">NCC</a>
+                    <a href="#">NSS</a>
+                    <a href="#">Gallery</a>
+
+
+                </div>
+            </li>
+        </ul>
+    </section>
+    <img src="vardhaman.img" width="1520px" height="600px">
+    <section class="news">
+        <div>
+            <h1 style="text-align: center;">About Vardhaman</h1>
+            <p style="margin-left: 50px; width:800px;">Vardhaman College of Engineering (VCE), a distinguished
+                autonomous institution
+                affiliated with JNTU,
+                Hyderabad,
+                is situated in the serene environs of Shamshabad, Hyderabad. Located within the tranquil Kacharam
+                Village in
+                the Ranga Reddy district, the campus is strategically positioned away from the urban clamor, offering an
+                ideal
+                setting for academic pursuits amidst nature’s bounty.<br><br>
+
+                The college offers a comprehensive range of academic programs, including an array of undergraduate
+                B.Tech programs in disciplines such as Computer Science and Engineering (CSE), CSE with specializations
+                in Artificial Intelligence & Machine Learning (AI&ML) and Data Science (DS), AI&ML, AI&DS, Information
+                Technology (IT),
+                Electronics and Communication Engineering (ECE), Electrical and Electronics Engineering (EEE),
+                Mechanical
+                Engineering (ME), and Civil Engineering (CE). In addition, VCE provides postgraduate M.Tech programs
+                with
+                specializations in Digital Electronics & Communication Systems (DECS), Power Electronics & Electrical
+                Drives (PEED),
+                Computer Science & Engineering (CSE), Structural Engineering (SE), and Engineering Design (ED),
+                alongside an MBA program,
+                and Aviator gamedoctoral programs in CSE, ECE, and ME.<br><br>
+
+                VCE has been recognized plinkofor its academic excellence with an A++ grade accreditation by the
+                National
+                Assessment and Accreditation Council (NAAC), achieving a remarkable CGPA of 3.58 out of 4. Aviator
+                gameFurthermore,
+                six of its undergraduate engineering programs – B.Tech in ECE, EEE, CSE, ME, CE, and IT—have been
+                accredited by the National
+                Board of Accreditation (NBA), New Delhi, under the prestigious Tier-1 category. The MBA program, too,
+                has received accreditation
+                from the NBA in 2023, underscoring the institution’s commitment to maintaining the highest standards of
+                education and komfortniydom.
+            </p>
+        </div>
+
+        <marquee behavior="" direction="up">
+            <div class="marquee">
+                <h1 style="text-align: center;">News</h1>
+                <div style="display: flex;">
+                    <div>
+                        <img src="newletter" width="100px;">
+                    </div>
+                    <div>
+                        <h4>Fee Reimbursement/Scholarship - Students Admitted during the A.Y. 2025-26</h4>
+                    </div>
+                </div>
+                <div style="display: flex;">
+                    <div>
+                        <img src="newletter" width="100px;">
+                    </div>
+                    <div>
+                        <h4>2025 EAMCET NOTICE BOARD</h4>
+                    </div>
+                </div>
+                <div style="display: flex;">
+                    <div>
+                        <img src="Email" width="100px;">
+                    </div>
+                    <div>
+                        <h4>Circular-23rd Graduation Day - Transportation</h4>
+                    </div>
+                </div>
+                <div style="display: flex;">
+                    <div>
+                        <img src="Email" width="100px;">
+                    </div>
+                    <div>
+                        <h4>Samardh-2025: Department of Management Studies is organizing a National Level Management
+                            Fest
+                            "Samardh-2025" on 30th & 31st January 2025</h4>
+                    </div>
+                </div>
+                <div style="display: flex;">
+                    <div>
+                        <img src="newletter" width="100px;">
+                    </div>
+                    <div>
+                        <h4>Vardhaman College of Engineering bags an award in the category "Most Promising Engineering
+                            College" conferred upon by The Times Group.
+                    </div>
+                </div>
+                <div style="display: flex;">
+                    <div>
+                        <img src="Email" width="100px;">
+                    </div>
+                    <div>
+                        <h4>Vardhaman College of Engineering offers Google Cloud Computing Foundations curriculum.</h4>
+                    </div>
+                </div>
+
+                <div style="display: flex;">
+                    <div>
+                        <img src="newletter" width="100px;">
+                    </div>
+                    <div>
+                        <h4>AICTE-LITE Advanced Web Development Minor Programme is offered at Vardhaman College of
+                            Engineering.</h4>
+                    </div>
+                </div>
+            </div>
+        </marquee>
+    </section>
+
+    <section class="why-vardhaman">
+        <h2> Why Vardhaman </h2>
+        <div class="features">
+            <!-- Column 1 -->
+            <div class="column">
+                <div class="item">
+                    <div class="icon"><i class="fa-regular fa-star"></i></div>
+                    <div class="content">
+                        <h3>Teaching-learning-evaluation</h3>
+                        <p>
+                            We follow the outcome-based education process with a constructive
+                            alignment of intended learning outcomes
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="icon"><i class="fa-solid fa-building"></i></div>
+                    <div class="content">
+                        <h3>Placements</h3>
+                        <p>
+                            Our students get placed in ace multinational companies (MNCs).
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="icon"><i class="fa-solid fa-e"></i></div>
+                    <div class="content">
+                        <h3>Entrepreneurial ecosystem</h3>
+                        <p>
+                            The Center of Innovation and Entrepreneurship (CIE) at VCE
+                            provides a robust platform
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Column 2 -->
+            <div class="column">
+                <div class="item">
+                    <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="content">
+                        <h3>Infrastructure</h3>
+                        <p>
+                            The college is equipped with all facilities such as state-of-the-art
+                            laboratories, research centres and auditoriums.
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="content">
+                        <h3>Outreach</h3>
+                        <p>
+                            The college has a dedicated Outreach cell to grow strong bonds
+                            with the world outside
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="icon"><i class="fa-solid fa-gear"></i></div>
+                    <div class="content">
+                        <h3>Student support</h3>
+                        <p>
+                            Looking into the safety concerns of the students, the college has
+                            an anti-ragging cell
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="column">
+                <div class="item">
+                    <div class="icon"><i class="fa-solid fa-plus"></i></div>
+                    <div class="content">
+                        <h3>Co-curricular and recreational activities</h3>
+                        <p>
+                            Co-curricular and extra-curricular activities are conducted through
+                            several associations
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <div class="icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="content">
+                        <h3>Green campus</h3>
+                        <p>
+                            The college campus has spread lush greenery throughout and
+                            that truly makes it a sight to behold.
+                        </p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="ranking">
+        <h2>Ranking & Recognition</h2>
+
+        <div class="logo-row">
+            <div class="logo-box">
+                <img src="iso.png" alt="ISO">
+                <p>ISO</p>
+            </div>
+
+            <div class="logo-box">
+                <img src="dsir.png" alt="DSIR">
+                <p>DSIR</p>
+            </div>
+
+            <div class="logo-box">
+                <img src="DSIR2" alt="IUCEE">
+                <p>DSIR</p>
+            </div>
+
+            <div class="logo-box">
+                <img src="AICTE" alt="AICTE">
+                <p>AICTE</p>
+            </div>
+
+            <div class="logo-box">
+                <img src="jntuh.png" alt="JNTUH">
+                <p>JNTUH</p>
+            </div>
+
+            <div class="logo-box">
+                <img src="NAAC" alt="NAAC">
+                <p>NAAC</p>
+            </div>
+
+            <div class="logo-box">
+                <img src="ARIIA" alt="ARIIA">
+                <p>ARIIA</p>
+            </div>
+        </div>
+    </section>
+    <main>
+        <h1 style="text-align: center;">Announcements</h1>
+
+        <section class="announcement">
+            <div class="announcement_text"></div>
+            <p>Vardamana College of engineering bags an award in the category <a href="#">most promising
+                    engineeringcollege</a>
+                conferred upon by the group.<br>
+                Vardamana college Of Engineering offers a google cloud computing Foundation curriculum.<br>
+                AICTE-LITE Advanced web development minor programme is offered at Vardamana College of Engineering<br>
+                saleforce Students journey <a href="#">click here</a>.<br>
+                JNTU Hyderabad has recognized VEC as a research Centre in the Department of CSE,ECE, and ME.<br>
+                Vardaman college of Engineeringhas crossed anothe milestone of success by emerging as a top college
+                in thriving UGC- college With potential for Excellence (CPE) out of two Engineering college from the
+                sate of telangana , <a href="#">Read more.</a><br>
+                <a href="#">For Archived Announcement Click Here</a>
+            </p>
+            </div>
+            <div class="announcement_video">
+                <div class="video-wrapper" aria-label="Video: Art of chasing the most wicked problems">
+                    <iframe src="https://www.youtube.com/embed/Oi9QvyK8zvk" title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-caption">TEDxVCE Videos</div>
+            </div>
+
+            </div>
+        </section>
+    </main>
+    <section class="curds">
+        <div class="curd1">
+            <div>
+                <img src="University1.png" width="400px">
+                <h3 style="text-align: center;">Academic Innovations & Conferences</h3>
+                <p>Academic Innovation is the academic support division at Vardhaman
+                    College of Engineering (VCEH) that brings together experts in…</p>
+                <button class="button">Read more</button>
+
+            </div>
+
+        </div>
+        <div class="curd2">
+            <div>
+                <img src="epics-high.jpg" width="400px">
+                <h3 style="text-align: center;">EPICS @ VARDHAMAN</h3>
+                <p>Vardhaman College of Engineering signed a MoU with Purdue University to teach
+                    EPICS courses at Vardhaman. We have been following the EPICS curriculum since 2015..</p>
+                <button class="button">Read more</button>
+
+            </div>
+
+        </div>
+        <div class="curd3">
+            <div>
+                <img src="University1.png" width="400px">
+                <h3 style="text-align: center;">Research Highlights</h3>
+                <p>Vardhaman College has been a leader in undergraduate research for many years.
+                    We provide our students with opportunities…</p>
+                <button class="button">Read more</button>
+
+            </div>
+
+        </div>
+
+    </section>
+    <h1 style="text-align: center;"> Key Recruiters</h1>
+    <marquee direction="left" scrollamount="6">
+        <div style="display:flex; gap:40px; align-items:center;">
+
+            <img src="Deloitte_Logo.png" width="200">
+            <img src="tata-group-logo-3840x2160-1.png" width="200">
+            <img src="logo_cgi_color_jpg.jpg" width="200">
+            <img src="LTIMindtree_Linear_2-1_LT_Blue.jpg" width="200">
+            <img src="ey-logo-100.jpg" width="100">
+
+            <img src="oracle-2048x482.png" width="200">
+            <img src="ibm-logo-ibm-logos-download-12-2048x819.png" width="200">
+            <img src="Accenture-logo-2048x1152.png" width="200">
+            <img src="salesforce-2048x915.png" width="200">
+            <img src="adp.png" width="100">
+            <img src="Advance-Auto-Parts-Logo-2048x1152.png" width="200">
+            <img src="darwinbox_590x250px.png" width="200">
+            <img src="aparna.png" width="200">
+            <img src="commvault.png" width="200">
+            <img src="Gainsight-logo (1).png" width="100">
+        </div>
+    </marquee>
+    <footer>
+        <div>
+            <div class="address">
+                <h4 style="color:orangered">Address</h3>
+                    <h4>Vardhaman College of Engineering Kacharam, <br>Shamshabad – 501218 Hyderabad,<br> Telangana,
+                        India</h4>
+                    <h4><b>Office Hours:</b><br>8:00am – 5:00pm</h4>
+                    <h4><b>Phone Number:</b><br>+91 8688901557</h4>
+                    <h4><b>Email:</b><br>info@vardhaman.org</h4>
+            </div>
+        </div>
+        <div>
+            <div class="curriculum">
+                <h3 style="color:orangered">RESOURCES</h3>
+                <h4>Curriculum</h4>
+                <h4>Academic Calendar</h4>
+                <h4>Examinations</h4>
+                <h4>Newsletter</h4>
+                <h4>Committees</h>
+                    <h4>Video Lectures</h4>
+                    <h4>Careers</h4>
+                    <h4>More...</h4>
+            </div>
+        </div>
+        <div>
+            <div class="mandatory">
+                <h4 style="color:orangered"> QUICK LINKS</h4>
+                <h4>Mandatory Disclosure</h4>
+                <h4>Transport</h4>
+                <h4>Conferences</h4>
+                <h4>Anti Ragging</h4>
+                <h4>Grievance Redressal</h4>
+                <h4>Tuition Fee Payment</h4>
+                <h4>Student Verification</h4>
+                <h4>More...</h4>
+            </div>
+        </div>
+        <div>
+            <div class="connect">
+                <h3>CONNECT WITH US</h3>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-slab fa-regular fa-xmark"></i>
+                <i class="fa-brands fa-square-linkedin"></i>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

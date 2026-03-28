@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .part1 {
+            display: flex;
+            color: white;
+            padding: 3px;
+            background-color: rgb(112, 112, 236);
+            margin: 0;
+            /* justify-content: space-around; */
+            gap: 20px;
+        }
+
+        .part1 button {
+            border-radius: 20px;
+            color: black;
+            margin-left: auto;
+            margin-right: 20px;
+            background-color: white;
+            width: 110px;
+            height: 40px;
+            padding: 10px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .part2 {
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 5px;
+            background-color: white;
+        }
+
+        .part {
+            display: flex;
+            gap: 90px;
+            margin-left: auto;
+            margin-right: 20px;
+        }
+
+        .part button {
+            color: blue;
+            border-radius: 10px;
+            border-color: blue;
+            height: 50px;
+            cursor: pointer;
+            width: 150px;
+
+        }
+
+        .part button:hover {
+            background-color: blue;
+            color: white;
+        }
+
+        /* .anibutton{
+            padding:20px;
+            border-radius: 20px;
+            border-width: 10px;
+            font-size: large;
+            cursor: pointer;
+        }
+        .anibutton:hover{
+           background-color:white;
+        } */
+        .btn {
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 30px 40px;
+            border-radius: 18px;
+            color: #111;
+            background: linear-gradient(90deg,
+                    #00f2ff,
+                    #8aff00,
+                    #ffd000,
+                    #ff5ec4,
+                    #8b5cff);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* .part3 {
+
+            text-align: center;
+        } */
+        .part3 {
+            min-height: 100vh;
+            background: linear-gradient(120deg, #ffffff, #fde7ff, #f3f6ff);
+            /* display: flex;
+            flex-direction: column;  */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 110px 20px;
+
+
+        }
+
+        .part3 h1 {
+            font-size: 65px;
+            line-height: 1.2;
+            margin-top: 20px;
+
+            /* font-family:'Courier New', Courier, monospace; */
+        }
+
+        .part3 p {
+            font-size: 20px;
+        }
+
+        .cubes {
+            display: flex;
+            margin-left: 300px;
+            gap: 150px;
+        }
+
+        .part3 button {
+            width: 250px;
+            height: 80px;
+            border-radius: 30px;
+            border-color: #412b7b;
+            cursor: pointer;
+            color: #412b7b;
+            padding: 20px;
+            font-size: 20px;
+            word-spacing: 10px;
+            font-weight: 20px;
+
+        }
+
+        .part3 button:hover {
+            background-color: #412b7b;
+            color: white;
+        }
+
+        .built {
+            background-color: #130731;
+        }
+
+        .built h1 {
+            font-size: 50px;
+            font-weight: 250px;
+            color: white;
+            text-align: center;
+        }
+
+        .built p {
+            font-size: medium;
+            color: white;
+            text-align: center;
+        }
+
+
+
+        .ready {
+            background-color: #7b47b3;
+            text-align: center;
+            margin: 0;
+            padding: 30px;
+            height: 650px;
+        }
+
+        .ready h1 {
+            font-size: 50px;
+            font-weight: 300px;
+            padding: 50px;
+            color: white;
+        }
+
+        .ready button {
+            font-size: 70px;
+            font-weight: 50px;
+            padding: 30px;
+            border-radius: 50px;
+            color: black;
+            height: 200px;
+            cursor: pointer;
+            width: 600px;
+            text-align: center;
+            border-color: white;
+        }
+
+        .ready button:hover {
+            color: blueviolet;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+        }
+
+
+
+        /* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #ffffff;
+    padding: 40px;
+} */
+
+        /* MAIN SECTION */
+        .stats-section {
+            background: #8e3fd9;
+            border-radius: 60px;
+            padding: 40px 50px;
+            color: #fff;
+            cursor: pointer;
+            width: 1200px;
+            margin: auto;
+        }
+
+        /* CONTAINER */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* LEFT TEXT */
+        .left-content {
+            width: 35%;
+        }
+
+        .left-content h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            font-weight: bold;
+        }
+
+        /* RIGHT STATS */
+        .right-content {
+            width: 60%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            text-align: center;
+        }
+
+        .stat-box h2 {
+            font-size: 36px;
+            margin-bottom: 6px;
+        }
+
+        .stat-box p {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .stat-box span {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .wall {
+
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .wall h1 {
+            font-weight: 100px;
+            font-size: 40px;
+        }
+
+        .testimonials {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: #fff;
+            min-width: 320px;
+            max-width: 360px;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* USER */
+        .user {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .user img {
+            width: 48px;
+            height: 88px;
+            border-radius: 50%;
+        }
+
+        .user h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .handle {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* STARS */
+        .stars {
+            color: #f7b500;
+            font-size: 16px;
+            margin-top: 4px;
+        }
+
+        /* TEXT */
+        .card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        /* READ MORE */
+        .card a {
+            color: #8b3dff;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        .card p {
+            font-size: 20px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            margin-left: 600px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7b3cff, #9f6bff);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(123, 60, 255, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* ICON CIRCLE */
+        .icon {
+            background: white;
+            color: #7b3cff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+
+        }
+
+        /* ARROW */
+        .arrow {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* HOVER EFFECT */
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(123, 60, 255, 0.45);
+        }
+
+        .cta {
+            min-height: 100vh;
+            background: #8b3dff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 50px;
+            padding: 40px;
+            margin-top: 30px;
+            ;
+        }
+
+        /* HEADING */
+        .cta h1 {
+            color: #ffffff;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* BUTTON */
+        .cta-btn {
+            width: 520px;
+            max-width: 90%;
+            padding: 40px 20px;
+            font-size: 42px;
+            font-weight: 700;
+            color: #1f1f2e;
+            background: linear-gradient(180deg, #f3e8ff, #e6d4ff);
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            transition: all 0.35s ease;
+        }
+
+        /* HOVER EFFECT */
+        .cta-btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.35);
+            color: blueviolet;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .cta h1 {
+                font-size: 38px;
+            }
+
+            .cta-btn {
+                font-size: 30px;
+                padding: 30px 20px;
+            }
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-around;
+            background-color: rgb(6, 6, 31);
+            color: white;
+            cursor: pointer;
+            padding: 20px;
+        }
+
+        .foot {
+            background-color: rgb(6, 6, 31);
+            color: white;
+            padding: 20px;
+        }
+
+        .last {
+            cursor: pointer;
+            border-color: white;
+            color: white;
+            border-radius: 20px;
+            width: 160px;
+            height: 40px;
+            background-color: rgb(6, 6, 31);
+        }
+
+        .last:hover {
+            background-color: white;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="part1">
+        <img src="man" width="50px;" height="50px;">
+        <h3><b>New! </b>Everything about making successful Directories! John Rush</h3>
+        <button>Order Now</button>
+    </div>
+    <nav class="part2">
+        <div>
+            <h3>Unicorn plateform</h3>
+        </div>
+        <div class="part">
+            <h3>Pricing</h3>
+            <h3>Sign in</h3>
+            <button> Create website</button>
+        </div>
+    </nav>
+    <div class="part3">
+        <img src="1st.svg">
+        <img src="2nd.svg">
+        <h1>
+            <span style="color:rgb(92, 10, 114)">Create a Website </span><br> for Your Project Fast
+        </h1>
+
+        <p>
+            Unicorn Platform is an <b>AI website builder</b> that helps to quickly create<br>
+            websites without design or development skills for
+            <b>SaaS, Apps, Directories,<br> Blogs, Personal pages</b>, and more.
+        </p>
+        <button class="btn"> Create Your Website</button>
+        <p>Get free lifetime plan</p>
+        <video autoplay muted loop class="bg-video">
+            <source src="unicode video.mp4" type="video/mp4">
+        </video>
+        <span style="color:rgb(92, 10, 114)">Really Easy To Use</span>Website Builder</h1>+
+
+        <h1><span style="color:black">Really Easy To Use </span><br><span style="color:rgb(92, 10, 114)">Website
+                Builder</span></h1>
+        <p>
+            Unicorn Platform is a <b>powerful website builder </b>for<br>
+            startups, solo entrepreneurs, and hackers. Try it for free.
+        </p>
+
+        <div class="cubes">
+            <div>
+                <img src="square" width="150px;" height="150px;">
+                <h2>AI-Powered</h2>
+                <p>Build a website or make <br>changes with prompts</p>
+            </div>
+            <div>
+                <img src="Rectangle" width="150px;" height="150px;">
+                <h2>100% No Code</h2>
+                <p> No need to code to build a <br>powerful website</p>
+            </div>
+            <div>
+                <img src="star" width="150px;" height="150px;">
+                <h2>UI & UX-Ready</h2>
+                <p>No need to be a designer<br> to make a website</p>
+            </div>
+        </div><br><br>
+        <div class="cubes">
+            <div>
+                <img src="triangle" width="150px;" height="150px;">
+                <h2>Custom Code</h2>
+                <p>If you need more, you can<br> add custom code</p>
+            </div>
+            <div>
+                <img src="Rambus" width="150px;" height="150px;">
+                <h2>Create a Blog</h2>
+                <p>Attract your audience by <br> creating a blog</p>
+            </div>
+            <div>
+                <img src="slide" width="150px;" height="150px;">
+                <h2>Accept Payments</h2>
+                <p>Accept payments with secure <br>Stripe</p>
+            </div>
+        </div><br><br>
+        <button>Get Started Today</button>
+    </div>
+
+    <div class="built">
+        <h1>Built with Unicorn Platform</h1>
+        <p>We are serving over 104,000 fantastic websites.</p>
+        <div>
+            <div style="text-align: center;">
+                <img src="one" width="300px;" height="200px;">
+                <img src="two" width="300px;" height="200px;">
+                <img src="three" width="300px;" height="200px;"><br>
+                <img src="four" width="300px;" height="200px;">
+                <img src="five" width="300px;" height="200px;">
+                <img src="six" width="300px;" height="200px;"><br>
+                <img src="seven" width="300px;" height="200px;">
+                <img src="eight" width="300px;" height="200px;">
+                <img src="Nine" width="300px;" height="200px;"><br>
+                <img src="ten" width="300px;" height="200px;">
+                <img src="elwene" width="300px;" height="200px;">
+
+            </div>
+        </div>
+    </div>
+    <div class="ready">
+        <h1>
+            Ready to Launch Your<br> Independent Project?
+        </h1>
+        <h3 style="color:white;">Get your website up and running in minutes</h3><br>
+        <button>Start Now</button>
+    </div>
+    <div class="create">
+        <h1><span style="color:black">Create a Website</span><br><span style="color:rgb(92, 10, 114)">Quickly and
+                Easily</span></h1>
+        <div class="video-box">
+            <video autoplay muted loop playsinline>
+                <source src="left-video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </div>
+
+    <section class="stats-section">
+        <div class="stats-container">
+
+            <!-- LEFT TEXT -->
+            <div class="left-content">
+                <h1>
+                    We Help Real<br>
+                    People to Build<br>
+                    Their Business
+                </h1>
+            </div>
+
+            <!-- RIGHT STATS -->
+            <div class="right-content">
+
+                <div class="stat-box">
+                    <h2>1st</h2>
+                    <p>Product of the day</p>
+                    <span>Product Hunt</span>
+                </div>
+
+                <div class="stat-box">
+                    <h2>4.9</h2>
+                    <p>★★★★★</p>
+                    <span>Product Hunt</span>
+                </div>
+
+                <div class="stat-box">
+                    <h2>2nd</h2>
+                    <p>Product of the week</p>
+                    <span>Product Hunt</span>
+                </div>
+
+                <div class="stat-box">
+                    <h2>4.6</h2>
+                    <p>★★★★★</p>
+                    <span>Trustpilot</span>
+                </div>
+
+                <div class="stat-box">
+                    <h2>4.8</h2>
+                    <p>★★★★★</p>
+                    <span>Product Hunt</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <div class="wall">
+        <h1>Wall Of <span style="color:#7b47b3">Love</span></h1>
+        <p>Discover success stories and experiences with Unicorn Platform</p>
+    </div>
+    <marquee direction="left">
+        <section class="testimonials">
+            <!-- CARD 1 -->
+            <div class="card">
+                <div class="user">
+                    <img src="https://i.pravatar.cc/80?img=1">
+                    <div>
+                        <h3>Ruslan Arkhireev</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    I was looking for different landing page builders<br> to do a simple task of market research.<br>
+                    Most of them were either too complicated,<br> too expensive or too poor in terms of features...
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="card">
+                <div class="user">
+                    <img src="https://i.pravatar.cc/80?img=2">
+                    <div>
+                        <h3>Dr Aman Goyal</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    I recently encountered a problem while<br> working on my website, and Unicorn <br>Platform proved
+                    to be <br>an absolute lifesaver...
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="card">
+                <div class="user">
+                    <img src="chriscowden">
+                    <div>
+                        <h3>Chris Cownden</h3>
+                        <span class="handle">@chris_cownden1</span>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    Blown away about how innovative <br>this platform is. <br>A simple design prompt created <br>a
+                    responsive website in <br>seconds.
+                </p>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="card">
+                <div class="user">
+                    <img src="chris">
+                    <div>
+                        <h3>Chris B.</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    Modern components that work <br>right away. Content updates are<br> easy and support is fantastic.
+                </p>
+            </div>
+
+            <!-- CARD 5 -->
+
+            <div class="card">
+                <div class="user">
+                    <img src="Emiliano">
+                    <div>
+                        <h3>Emiliano G.</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>
+                    Ease of use: You can build an<br> amazing website in under a day. <br>AI-generated copy is powerful.
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+
+            <div class="card">
+                <div class="user">
+                    <img src="Emiliano">
+                    <div>
+                        <h3>Emiliano G.</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>
+                    Ease of use: You can build an<br> amazing website in under a day. <br>AI-generated copy is powerful.
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+
+            <div class="card">
+                <div class="user">
+                    <img src="Emiliano">
+                    <div>
+                        <h3>Emiliano G.</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>
+                    Ease of use: You can build an <br>amazing website in under a day. <br>AI-generated copy is powerful.
+                </p>
+                <a href="#">Read more</a>
+            </div>
+        </section>
+    </marquee>
+
+
+    <marquee direction="right" scrollamount="10">
+        <div class="wall">
+            <h1>Wall Of <span style="color:#7b47b3">Love</span></h1>
+            <p>Discover success stories and experiences with Unicorn Platform</p>
+        </div>
+        <section class="testimonials">
+
+            <!-- CARD 1 -->
+            <div class="card">
+                <div class="user">
+                    <img src="https://i.pravatar.cc/80?img=1">
+                    <div>
+                        <h3>Ruslan Arkhireev</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    I was looking for different landing page builders<br> to do a simple task of market research.<br>
+                    Most of them were either too complicated,<br> too expensive or too poor in terms of features...
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="card">
+                <div class="user">
+                    <img src="https://i.pravatar.cc/80?img=2">
+                    <div>
+                        <h3>Dr Aman Goyal</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    I recently encountered a problem while<br> working on my website, and Unicorn <br>Platform proved
+                    to be <br>an absolute lifesaver...
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="card">
+                <div class="user">
+                    <img src="chriscowden">
+                    <div>
+                        <h3>Chris Cownden</h3>
+                        <span class="handle">@chris_cownden1</span>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    Blown away about how innovative <br>this platform is. <br>A simple design prompt created <br>a
+                    responsive website in <br>seconds.
+                </p>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="card">
+                <div class="user">
+                    <img src="chris">
+                    <div>
+                        <h3>Chris B.</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>
+                    Modern components that work <br>right away. Content updates are<br> easy and support is fantastic.
+                </p>
+            </div>
+
+            <!-- CARD 5 -->
+
+            <div class="card">
+                <div class="user">
+                    <img src="Emiliano">
+                    <div>
+                        <h3>Emiliano G.</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>
+                    Ease of use: You can build an<br> amazing website in under a day. <br>AI-generated copy is powerful.
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+
+            <div class="card">
+                <div class="user">
+                    <img src="Emiliano">
+                    <div>
+                        <h3>Emiliano G.</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>
+                    Ease of use: You can build an<br> amazing website in under a day. <br>AI-generated copy is powerful.
+                </p>
+                <a href="#">Read more</a>
+            </div>
+
+
+            <div class="card">
+                <div class="user">
+                    <img src="Emiliano">
+                    <div>
+                        <h3>Emiliano G.</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>
+                    Ease of use: You can build an <br>amazing website in under a day. <br>AI-generated copy is powerful.
+                </p>
+                <a href="#">Read more</a>
+            </div>
+            <div class="badge">
+                <span class="icon">❤</span>
+                <span class="text">Collect testimonials with Senja</span>
+                <span class="arrow">↗</span>
+            </div>
+        </section>
+    </marquee>
+    <div class="badge">
+        <span class="icon">❤</span>
+        <span class="text">Collect testimonials with Senja</span>
+        <span class="arrow">↗</span>
+    </div>
+    <section class="cta">
+        <h1>Ready to Kickstart Your<br>Website?</h1>
+
+        <button class="cta-btn">
+            Launch Now!
+        </button>
+    </section>
+    <footer class="foot">
+        <div class="footer">
+            <div>
+                <h3>Unicorn Platform logo</h3>
+                <h3>Unicorn Platform is an easy-to-use<br> website builder for busy founders.</h3>
+                <h3>We are a part of the MarsX <br>dev community.</h3>
+                <h3>Led by → @johnrushx</h3>
+            </div>
+            <div>
+                <h1>Product</h1>
+                <h3>Website Builder
+                    <h3>Showcase</h3>
+                    <h3>Changelog</h3>
+                    <h3>Pricing</h3>
+                    <h3>Status</h3>
+            </div>
+            <div>
+                <h1>Company</h1>
+                <h3>Blog
+                    <h3>Join on Discord</h3>
+                    <h3>White Label</h3>
+                    <h3>Media Kit</h3>
+                    <h3>Email Us</h3>
+                    <h3>Affiliate Program</h3>
+                    <h3>Help Center </h3>
+            </div>
+            <div>
+                <h1>Resources</h1>
+                <h3>Compare with Wix</h3>
+                <h3>Compare with Webflow</h3>
+                <h3>Compare with WordPress</h3>
+                <h3>Website For Mobile Apps</h3>
+                <h3>Website For SaaS</h3>
+                <h3>Website For NFT</h3>
+                <h3>Chat GPT website builder</h3>
+                <h3>Interactive ai</h3>
+                <h3>Free AI landing page generator</h3>
+                <h3>Roast your website</h3>
+            </div>
+            <div>
+                <h1>Mars Verse</h1>
+                <h3>MarsX</h3>
+                <h3>DevHunt (Weekly Best Dev Tools)</h3>
+                <h3>SeoBOT (Automate Entire SEO)</h3>
+                <h3>Marketsy AI (Sell Digital Products) </h3>
+                <h3>Float UI (AI Tailwind UI Kit)</h3>
+                <h3>Fleexy (Microapps Builder)</h3>
+                <h3>UI generator [freebie]</h3>
+                <h3>Submit website to directories</h3>
+                <h3>allGPTs (Directory of GPTs)</h3>
+                <h3>IndexRusher (fast site indexing)</h3>
+                <h3>RapidForms (online form builder)</h3>
+                <h3>Directory Launchpad</h3>
+                <h3>RushHoster</h3>
+                <h3>SaaS Emailer</h3>
+                <h3>Wrapifai</h3>
+            </div>
+        </div>
+        <div>Say 'hi'</div>
+        <div></div><br><br>
+        <hr>
+        <button class="last">Create free website</button>
+    </footer>
+</body>
+
+</html>

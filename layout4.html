@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Column Layout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        /* Columns */
+        .col-6 {
+            width: 50%;
+        }
+
+        .col-12 {
+            width: 100%;
+        }
+
+        /* Styling */
+        .red {
+            background: rgb(238, 4, 43);
+            height: 350px;
+            padding: 15px;
+            color: white;
+        }
+
+        .purple {
+            background: purple;
+            height: 180px;
+            padding: 15px;
+            color: white;
+        }
+
+        .gray {
+            background: gray;
+            height: 180px;
+            padding: 15px;
+            color: white;
+        }
+
+        .yellow {
+            background: yellow;
+            height: 170px;
+            padding: 15px;
+        }
+
+        .gray2 {
+            background-color: gray;
+            height: 190px;
+            width: 380px;
+        }
+
+        .green {
+            background-color: green;
+            height: 380px;
+            width: 380px;
+        }
+
+        .blue {
+            background-color: blue;
+            height: 190px;
+            width: 380px;
+        }
+
+        .skyblue {
+            background-color: skyblue;
+            width: 760px;
+            height: 380px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+
+            .col-6,
+            .col-12 {
+                width: 100%;
+            }
+
+            .row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="row">
+
+        <!-- LEFT RED -->
+        <div class="col-6 red">
+            Header
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-6">
+            <!-- YELLOW UNDER THEM -->
+            <div class="yellow col-12">
+                Yellow
+            </div>
+
+            <!-- PURPLE & GRAY SIDE BY SIDE -->
+            <div class="row">
+                <div class="col-6 purple">Purple</div>
+                <div class="col-6 gray">Gray</div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div>
+            <div class="col-6 gray2">
+                gray
+            </div>
+            <div class="col-6 blue"> blue</div>
+        </div>
+        <div>
+            <div class="col-6 green">green</div>
+        </div>
+        <div>
+            <div class="col-12 skyblue">
+                skyblue
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
